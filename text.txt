@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Baby ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+color:white;
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:60px;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #fff,0 0 20px #ff4d6d}
+to{text-shadow:0 0 20px #fff,0 0 40px #ff4d6d}
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+margin-top:20px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.cake{
+font-size:120px;
+margin-top:30px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-25px)}
+}
+
+.message{
+display:none;
+margin-top:30px;
+font-size:20px;
+max-width:500px;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+color:red;
+animation: float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.5);opacity:1}
+100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" loop>
+<source src="romantic.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<h1>Happy Birthday Baby ❤️</h1>
+
+<div class="cake">🎂</div>
+
+<button onclick="showMessage()">Click Here Baby</button>
+
+<div class="message" id="message">
+Baby, you are the most special person in my life. 💖 <br><br>
+I feel lucky every day that you are in my world. <br>
+May your life always be full of happiness, love, and dreams coming true. <br><br>
+Happy Birthday Baby 🎂❤️
+</div>
+
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+function showMessage(){
+
+document.getElementById("message").style.display="block";
+
+document.getElementById("song").play();
+
+createHearts();
+}
+
+function createHearts(){
+const container=document.getElementById("hearts");
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+container.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+},300);
+}
+</script>
+
+</body>
+</html>
